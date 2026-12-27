@@ -97,7 +97,7 @@ section.tint{background:var(--pale)}
 .shot small,.g small{color:var(--mute)}
 .demo{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
 .empty{aspect-ratio:16/9;border:1.5px dashed #a8b0c2;border-radius:var(--r);display:grid;place-items:center;text-align:center;color:var(--mute);font-size:.92rem;padding:12px;background:#fff}
-.demo h3{margin-top:12px}
+.demo h3{margin-top:12px}.dv{display:block;width:100%;aspect-ratio:16/9;object-fit:contain;background:#000;border-radius:var(--r)}
 /* inner pages */
 .top{background:var(--pale);padding:46px 0 40px;border-bottom:1px solid var(--line)}
 .top p{margin-top:12px;max-width:66ch}
@@ -299,7 +299,8 @@ const THEMES={
  'digital-healthcare':{name:'Digital Healthcare AI',i:DH.i,intro:DH.intro,topics:DH.s.map((s,n)=>({k:['eeg','wearable','bci'][n],t:s.t,parts:[s]}))}};
 /* 대표 논문: 번호로 고릅니다 */
 const FEATURED=['I51','I49','59','I45','I44','I43'];
-const DEMOS=['3D/4D scene generation','Audio-visual understanding','Smartphone lung sound detection'];
+/* v: 영상 주소 (없으면 빈 자리) */
+const DEMOS=[{t:'3D/4D scene generation',v:'https://qjsro08-source.github.io/assets/images/projects/single-image-3d/demo.mp4'},{t:'Audio-visual understanding'},{t:'Smartphone lung sound detection'}];
 
 /* Google Analytics 4: G-로 시작하는 측정 ID를 넣으면 https 주소에서만 켜집니다 */
 const GA_ID='';
@@ -408,7 +409,7 @@ function home(){
  <section class="s tint"><div class="wrap"><div class="head"><h2>What we research</h2></div><div class="two">${T.map(([k,t])=>`<a class="theme" href="#/research/${k}"><div class="pic">${im(t.i)}</div><div><h3>${t.name}</h3><p>${t.topics.map(x=>e(x.t)).join(', ')}</p></div></a>`).join('')}</div></div></section>
  <section class="s" id="fs"><div class="wrap"><div class="head"><h2>Selected publications</h2><div class="hr"><a class="more" href="#/publications">All publications</a><div class="ctrl"><button data-d="-1" aria-label="Previous paper">←</button><span></span><button data-d="1" aria-label="Next paper">→</button></div></div></div>
  ${F.map((p,i)=>`<article class="fp ${i?'':'on'}"><div class="empty">논문 대표 그림 자리</div><div><span class="venue">${venue(p)}</span><h3>${e(p.t)}</h3><small>${e(p.a)}</small>${paper(p)}</div></article>`).join('')}</div></section>
- <section class="s tint"><div class="wrap"><div class="head"><h2>Demos</h2></div><div class="demo">${DEMOS.map(d=>`<div><div class="empty">데모 영상 자리</div><h3>${d}</h3></div>`).join('')}</div></div></section>
+ <section class="s tint"><div class="wrap"><div class="head"><h2>Demos</h2></div><div class="demo">${DEMOS.map(d=>`<div>${d.v?`<video class="dv" src="${d.v}" aria-label="${d.t}" ${matchMedia('(prefers-reduced-motion:reduce)').matches?'':'autoplay'} muted loop playsinline controls preload="metadata"></video>`:'<div class="empty">데모 영상 자리</div>'}<h3>${d.t}</h3></div>`).join('')}</div></div></section>
  <section class="s"><div class="wrap split">${[['Conferences',conf,'cr'],['Lab life',life,'lr']].map(([t,l,id])=>`<div><div class="head"><h2>${t}</h2>${arrows(id+'c','photos')}</div><div class="rail" id="${id}" tabindex="0" aria-label="${t} photos">${l.map(photo).join('')}</div><p class="gap"><a class="more" href="#/gallery/${t==='Conferences'?'conferences':'life'}">All ${t.toLowerCase()} photos</a></p></div>`).join('')}</div></section>
  <div class="join"><div class="wrap"><div><h2>Join us</h2><p>We are always seeking self-motivated students who are interested in our research, as graduate students or undergraduate research assistants.</p></div><a class="btn" href="#/contact">Contact the lab</a></div></div>`;
  const cyc=(S,box,n,ms)=>{let i=0;const go=d=>{S[i].classList.remove('on');i=(i+d+S.length)%S.length;S[i].classList.add('on');$('.ctrl span',box).textContent=`${i+1} / ${S.length}`};go(0);$$('.ctrl button[data-d]',box).forEach(b=>b.onclick=()=>go(+b.dataset.d));every(()=>paused(box)||go(1),ms)};
