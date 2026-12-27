@@ -258,7 +258,7 @@ dialog:has(.light){width:min(94vw,1000px)}
 /* publications */
 .pc{display:flex;gap:12px;align-items:center;padding-bottom:14px;border-bottom:1px solid var(--line);flex-wrap:wrap}.seg{display:flex;border:1px solid var(--line);border-radius:99px;padding:3px}.seg button{border:0;background:none;border-radius:99px;padding:8px 18px;font-weight:600;color:var(--text)}.seg i{font-style:normal;font-size:.85rem;font-weight:500;margin-left:4px}.seg [aria-pressed=true]{background:var(--blue);color:#fff}
 .tp,.kp{display:flex;gap:8px;flex-wrap:wrap}.pill{border:1px solid var(--line);background:#fff;border-radius:99px;padding:8px 18px;font-weight:500;color:var(--text)}.pill:hover{border-color:var(--blue)}.pill[aria-pressed=true]{background:#e6eefa;border-color:var(--blue);color:var(--blue)}
-.pc input{flex:1;min-width:200px;border:1px solid var(--line);border-radius:9px;padding:9px 14px}.kp{padding:14px 0;border-bottom:1px solid var(--line)}.kp .pill{padding:5px 14px;font-size:.9rem}
+.pc input{flex:1;min-width:200px;border:1px solid var(--line);border-radius:9px;padding:9px 14px}.kp{padding:14px 0;border-bottom:1px solid var(--line)}.kp .pill{padding:5px 14px;font-size:.9rem}.kp+.count{margin-top:16px}
 .pn{display:flex;justify-content:space-between;gap:16px;margin:18px 0 10px;font-size:.88rem;color:var(--mute)}.yrs{display:flex;flex-wrap:wrap;gap:6px}.yrs button{border:1px solid var(--line);background:#fff;border-radius:6px;padding:4px 10px;font-size:.88rem;color:var(--mute)}.yrs button:hover{border-color:var(--blue);color:var(--blue)}
 .year{scroll-margin-top:92px}.year span{font-size:.95rem;color:var(--mute);font-weight:500}.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 /* projects */
@@ -300,7 +300,7 @@ const THEMES={
 /* 대표 논문: 번호로 고릅니다 */
 const FEATURED=['I51','I49','59','I45','I44','I43'];
 /* v: 영상 주소 (없으면 빈 자리) */
-const DEMOS=[{t:'3D/4D scene generation',v:'https://qjsro08-source.github.io/assets/images/projects/single-image-3d/demo.mp4'},{t:'Audio-visual understanding'},{t:'Smartphone lung sound detection'}];
+const DEMOS=[{t:'3D/4D scene generation'},{t:'Audio-visual understanding'},{t:'Smartphone lung sound detection'}];
 
 /* Google Analytics 4: G-로 시작하는 측정 ID를 넣으면 https 주소에서만 켜집니다 */
 const GA_ID='';
@@ -475,11 +475,13 @@ const projects=()=>page('Projects','',[['Ongoing',D.projects.filter(p=>p.on)],['
 function seminars(id){
  const s=D.sems.find(x=>x.id===id);
  if(s)return main.innerHTML=top_(e(s.t),e(s.o),'<a class="back" href="#/seminars">All seminars</a>')+`<section class="s"><div class="wrap detail"><div><div class="cov">${im(s.i,'First slide')}</div><h2>대표 그림</h2><div class="slot">발표자가 고른 그림이 들어갈 자리입니다.</div><h2>핵심 내용</h2><div class="slot">발표자가 직접 정리한 내용이 들어갈 자리입니다.</div></div><dl>${[['Presenter',s.p],['Date',day(s.d)],['Semester',`${s.m}, no. ${s.n}`],['Category',s.c],['Paper',s.pp||'발표자 입력 필요']].map(([a,b])=>`<div><dt>${a}</dt><dd>${e(b)}</dd></div>`).join('')}</dl></div></section>`;
- const f={Semester:'All',Category:'All'};
- page('Seminars','Papers our members have read and presented.',`<div class="filters rows">${chips('Semester',['All',...new Set(D.sems.map(x=>x.m))])}${chips('Category',['All',...new Set(D.sems.map(x=>x.c))])}</div><p class="count right" aria-live="polite"></p><div class="sem" id="sl"></div>`);
- const draw=()=>{const l=D.sems.filter(x=>(f.Semester==='All'||x.m===f.Semester)&&(f.Category==='All'||x.c===f.Category));$('.count').textContent=l.length+' in total';
+ const f={m:'All',c:'',q:''};
+ page('Seminars','Papers our members have read and presented.',`<div class="pc"><div class="tp" role="group" aria-label="Semester">${['All',...new Set(D.sems.map(x=>x.m))].map(m=>`<button class="pill" data-m="${m}">${m}</button>`).join('')}</div>
+ <input type="search" aria-label="Search title, presenter, paper" placeholder="Search title, presenter, paper"></div>
+ <div class="kp" role="group" aria-label="Category">${[...new Set(D.sems.map(x=>x.c))].map(c=>`<button class="pill" data-c="${e(c)}">#${e(c)}</button>`).join('')}</div><p class="count right" aria-live="polite"></p><div class="sem" id="sl"></div>`);
+ const draw=()=>{const l=D.sems.filter(x=>(f.m==='All'||x.m===f.m)&&(!f.c||x.c===f.c)&&(x.t+x.p+(x.pp||'')+x.o).toLowerCase().includes(f.q));for(const k of ['m','c'])$$(`[data-${k}]`,main).forEach(b=>b.setAttribute('aria-pressed',b.dataset[k]===f[k]));$('.count').textContent=l.length+' in total';
   $('#sl').innerHTML=l.length?l.map(x=>`<a class="sc" href="#/seminars/${x.id}"><div class="cov">${im(x.i)}<span class="bd">${x.c}</span></div><div class="b"><time>${day(x.d)}</time><h3>${e(x.t)}</h3><p class="pa">${x.pp?e(x.pp):'논문 정보 입력 전'}</p><p class="one">${e(x.o)}</p><div class="m"><span>${e(x.p)}</span><i aria-hidden="true">→</i></div></div></a>`).join(''):'<p class="none">조건에 맞는 세미나가 없습니다.</p>'};
- wire(f,draw);draw();
+ $$('[data-m],[data-c]',main).forEach(b=>b.onclick=()=>{const k=Object.keys(b.dataset)[0],v=b.dataset[k];f[k]=k==='c'&&f.c===v?'':v;draw()});$('.pc input').oninput=v=>{f.q=v.target.value.toLowerCase();draw()};draw();
 }
 
 function gallery(k){
