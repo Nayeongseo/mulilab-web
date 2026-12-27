@@ -188,6 +188,9 @@ footer{padding:34px 0;color:var(--mute);font-size:.92rem;border-top:1px solid va
 .big{font-size:clamp(2rem,4.6vw,3.25rem);font-weight:700}
 .slide p{font-size:.98rem}
 .intro.solo .wrap{display:grid;grid-template-columns:1fr 1.4fr;gap:52px}.intro.solo p{margin:0;max-width:66ch}
+.intro.solo{background:var(--pale);color:var(--text);padding:52px 0;border-bottom:1px solid var(--line)}
+.intro.solo h1{color:var(--ink);font-size:clamp(1.45rem,2.3vw,1.85rem);font-weight:600;line-height:1.35;letter-spacing:0}
+.intro.solo .wrap{align-items:start}
 .hr{display:flex;align-items:center;gap:20px}.gap{margin-top:22px}
 .nc{width:272px;border:1px solid var(--line);border-radius:var(--r);overflow:hidden;text-decoration:none;display:flex;flex-direction:column;background:#fff}
 .nc:hover{border-color:var(--ink)}.nc>div:last-child{padding:18px 20px;display:flex;flex-direction:column;align-items:flex-start;gap:10px;flex:1}
@@ -228,6 +231,10 @@ dialog:has(.light){width:min(94vw,1000px)}
 .tmp{position:absolute;right:16px;bottom:12px;z-index:1;background:rgba(12,19,44,.78);color:#fff;font-size:.78rem;padding:4px 10px;border-radius:5px}
 /* 대표 논문: 넘어가도 구역 높이가 변하지 않게 겹쳐 둠 */
 #fs .wrap{display:grid;grid-template-columns:minmax(0,1fr)}#fs .fp{grid-area:2/1;display:grid;visibility:hidden}#fs .fp.on{visibility:visible}
+/* 토스트 */
+#toast{position:fixed;left:50%;bottom:32px;z-index:60;transform:translate(-50%,12px);width:max-content;max-width:calc(100% - 32px);background:var(--ink);color:#fff;font-weight:500;text-align:center;overflow-wrap:anywhere;padding:13px 22px;border-radius:8px;border:1px solid rgba(255,255,255,.25);box-shadow:0 10px 30px rgba(8,13,32,.35);opacity:0;visibility:hidden;pointer-events:none;transition:opacity .2s,transform .2s,visibility .2s}
+#toast.on{opacity:1;visibility:visible;transform:translate(-50%,0)}
+button.btn{border:0;font:inherit;font-weight:600;cursor:pointer}
 /* contact */
 .jh{background:var(--ink);color:#d6def1;padding:76px 0 72px}.jh h1{color:#fff;margin:0 0 20px}.jh p{max-width:62ch;margin:0 0 12px}.jh .btn{display:inline-block;margin-top:16px}
 .dr{background:var(--gold-soft);color:#6d4a12;font-size:.85rem;padding:5px 12px;border-radius:6px}
@@ -501,6 +508,8 @@ function news(id){
 const resources=()=>page('Resources','GPU devices in the lab',`<div class="dev">${D.devices.map(d=>`<div><div class="ph fit">${im(d.i,d.n)}</div><h3>${e(d.n)}</h3><p>${d.u} × ${d.v} GB</p></div>`).join('')}</div><p class="tot">Total: <b>${D.devices.reduce((a,d)=>a+d.u,0)} units, ${D.devices.reduce((a,d)=>a+d.u*d.v,0)} GB VRAM</b></p>`);
 
 /* Contact: 지원 자격과 절차(JOIN)는 교수님 확인 전 초안입니다. 확정되면 JOIN_DRAFT를 false로 바꾸세요 */
+const toast=m=>{let t=$('#toast');if(!t){t=document.createElement('div');t.id='toast';t.setAttribute('role','status');document.body.append(t)}clearTimeout(toast.h);t.textContent=m;requestAnimationFrame(()=>t.classList.add('on'));toast.h=setTimeout(()=>t.classList.remove('on'),3000)};
+const copyText=async x=>{try{await navigator.clipboard.writeText(x);return true}catch{const a=document.createElement('textarea'),b=document.activeElement;a.value=x;a.style.cssText='position:fixed;opacity:0';document.body.append(a);a.select();let ok=false;try{ok=document.execCommand('copy')}catch{}a.remove();b?.focus();return ok}};
 const JOIN_DRAFT=false,PI_MAIL='sekim@seoultech.ac.kr';
 const JOIN=[
  {k:'Undergraduate',t:'Research interns',s:'For students who want to try research before graduate school',b:[
@@ -514,10 +523,11 @@ const JOIN=[
   ['How to apply',1,['Email Prof. Kim with your CV, publication list and a short research plan.','We will arrange an interview and discuss open positions and funding.']],
   ['Helpful to have',0,['Publications in multimodal AI, healthcare AI or generative models']]]}];
 const contact=()=>{const c=D.contact,mail=`<a href="mailto:${PI_MAIL}">${PI_MAIL}</a>`,gpu=D.devices.reduce((a,d)=>a+d.u,0);
- main.innerHTML=`<section class="jh"><div class="wrap"><h1>Join the MuLI Lab</h1><p>We study multimodal AI that brings together vision, audio and language, and apply it to physical AI and healthcare.</p><p>We are always looking for self-motivated students who are interested in our research. Please send an email with a short introduction, your research interests and your CV or transcript.</p><a class="btn" href="mailto:${PI_MAIL}">Email Prof. Kim</a></div></section>
+ main.innerHTML=`<section class="jh"><div class="wrap"><h1>Join the MuLI Lab</h1><p>We study multimodal AI that brings together vision, audio and language, and apply it to physical AI and healthcare.</p><p>We are always looking for self-motivated students who are interested in our research. Please send an email with a short introduction, your research interests and your CV or transcript.</p><button class="btn" id="cpm" type="button">Email Prof. Kim</button></div></section>
  <section class="s"><div class="wrap"><div class="head"><h2>Open positions</h2>${JOIN_DRAFT?'<span class="dr">초안: 지원 자격과 절차는 교수님 확인 필요</span>':''}</div><div class="jg">${JOIN.map(j=>`<article class="jc"><p class="k">${j.k}</p><h3>${j.t}</h3><p class="sb">${j.s}</p>${j.n?`<p class="nt">${j.n}</p>`:''}${j.b.map(([t,o,l])=>`<h4>${t}</h4><${o?'ol':'ul'}>${l.map(x=>`<li>${x}</li>`).join('')}</${o?'ol':'ul'}>`).join('')}</article>`).join('')}</div></div></section>
  <section class="s tint"><div class="wrap jb"><div><h2>Working in the lab</h2><ul class="wl"><li><b>Funding</b>The lab is supported by the National Research Foundation of Korea, SeoulTech and ETRI, and various scholarships are available.</li><li><b>Seminars</b>Members present recent papers to each other every semester. <a href="#/seminars">See past seminars</a></li><li><b>Conferences</b>Students present their own work at conferences in Korea and abroad. <a href="#/gallery/conferences">See photos</a></li><li><b>Computing</b>${gpu} GPU devices are shared by the lab. <a href="#/resources">See resources</a></li></ul></div>
- <div><h2>Contact</h2><dl class="jd">${[['Professor','<a href="#/members/'+D.members.find(x=>x.g==='professor').id+'">Seong-Eun Kim</a>'],['Email',mail],['Lab email',`<a href="mailto:${c.email}">${e(c.email)}</a>`],['Phone',e(c.phone.replace('+82-02','+82-2'))],['Address',e(c.address_en)],['주소',e(c.address_ko)]].map(([a,b])=>`<div><dt>${a}</dt><dd>${b}</dd></div>`).join('')}</dl></div></div></section>`};
+ <div><h2>Contact</h2><dl class="jd">${[['Professor','<a href="#/members/'+D.members.find(x=>x.g==='professor').id+'">Seong-Eun Kim</a>'],['Email',mail],['Lab email',`<a href="mailto:${c.email}">${e(c.email)}</a>`],['Phone',e(c.phone.replace('+82-02','+82-2'))],['Address',e(c.address_en)],['주소',e(c.address_ko)]].map(([a,b])=>`<div><dt>${a}</dt><dd>${b}</dd></div>`).join('')}</dl></div></div></section>`;
+ $('#cpm').onclick=async()=>{track('contact_email');toast(await copyText(PI_MAIL)?`Email address copied: ${PI_MAIL}`:`Could not copy. Please copy it yourself: ${PI_MAIL}`)}};
 
 const PAGES={patents,members,research,publications,projects,seminars,news,gallery,resources,contact};
 const nav=$('#nav'),mb=$('.menu');nav.innerHTML=MENU.map(m=>`<a href="#/${m[0]}">${m[1]}</a>`).join('');
