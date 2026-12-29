@@ -88,16 +88,16 @@ section.tint{background:var(--pale)}
 .sel .venue{font-weight:600;color:var(--gold);font-size:.92rem}
 .sel small,.pub small{color:var(--mute);font-size:.9rem}
 .links{display:flex;gap:8px;flex-wrap:wrap;margin-top:auto;padding-top:8px}
-.links a,.links span{font-size:.88rem;font-weight:500;padding:5px 12px;border-radius:6px;border:1px solid var(--blue);color:var(--blue);text-decoration:none}
+.links a,.links span{display:grid;place-items:center;width:40px;height:40px;border-radius:8px;border:1px solid var(--blue);color:var(--blue)}.links svg{width:21px;height:21px}
 .links a:hover{background:var(--blue);color:#fff}
-.links span{border:1px dashed #a8b0c2;color:var(--mute)}
+.links span{border-color:var(--line);color:#b3bac9}
 .shot{width:min(82vw,380px);text-decoration:none}
 .ph{aspect-ratio:4/3;background:#e4e9f3;border-radius:var(--r);overflow:hidden}
 .shot b,.g b{display:block;margin-top:10px;color:var(--ink);font-weight:500;line-height:1.4}
 .shot small,.g small{color:var(--mute)}
 .demo{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
 .empty{aspect-ratio:16/9;border:1.5px dashed #a8b0c2;border-radius:var(--r);display:grid;place-items:center;text-align:center;color:var(--mute);font-size:.92rem;padding:12px;background:#fff}
-.demo h3{margin-top:12px}
+.demo h3{margin-top:12px}.dv{display:block;width:100%;aspect-ratio:16/9;object-fit:contain;background:#000;border-radius:var(--r)}
 /* inner pages */
 .top{background:var(--pale);padding:46px 0 40px;border-bottom:1px solid var(--line)}
 .top p{margin-top:12px;max-width:66ch}
@@ -189,6 +189,9 @@ footer{padding:34px 0;color:var(--mute);font-size:.92rem;border-top:1px solid va
 .big{font-size:clamp(2rem,4.6vw,3.25rem);font-weight:700}
 .slide p{font-size:.98rem}
 .intro.solo .wrap{display:grid;grid-template-columns:1fr 1.4fr;gap:52px}.intro.solo p{margin:0;max-width:66ch}
+.intro.solo{background:var(--pale);color:var(--text);padding:52px 0;border-bottom:1px solid var(--line)}
+.intro.solo h1{color:var(--ink);font-size:clamp(1.45rem,2.3vw,1.85rem);font-weight:600;line-height:1.35;letter-spacing:0}
+.intro.solo .wrap{align-items:start}
 .hr{display:flex;align-items:center;gap:20px}.gap{margin-top:22px}
 .nc{width:272px;border:1px solid var(--line);border-radius:var(--r);overflow:hidden;text-decoration:none;display:flex;flex-direction:column;background:#fff}
 .nc:hover{border-color:var(--ink)}.nc>div:last-child{padding:18px 20px;display:flex;flex-direction:column;align-items:flex-start;gap:10px;flex:1}
@@ -231,6 +234,10 @@ dialog:has(.light){width:min(94vw,1000px)}
 .tmp{position:absolute;right:16px;bottom:12px;z-index:1;background:rgba(12,19,44,.78);color:#fff;font-size:.78rem;padding:4px 10px;border-radius:5px}
 /* 대표 논문: 넘어가도 구역 높이가 변하지 않게 겹쳐 둠 */
 #fs .wrap{display:grid;grid-template-columns:minmax(0,1fr)}#fs .fp{grid-area:2/1;display:grid;visibility:hidden}#fs .fp.on{visibility:visible}
+/* 토스트 */
+#toast{position:fixed;left:50%;bottom:32px;z-index:60;transform:translate(-50%,12px);width:max-content;max-width:calc(100% - 32px);background:var(--ink);color:#fff;font-weight:500;text-align:center;overflow-wrap:anywhere;padding:13px 22px;border-radius:8px;border:1px solid rgba(255,255,255,.25);box-shadow:0 10px 30px rgba(8,13,32,.35);opacity:0;visibility:hidden;pointer-events:none;transition:opacity .2s,transform .2s,visibility .2s}
+#toast.on{opacity:1;visibility:visible;transform:translate(-50%,0)}
+button.btn{border:0;font:inherit;font-weight:600;cursor:pointer}
 /* contact */
 .jh{background:var(--ink);color:#d6def1;padding:76px 0 72px}.jh h1{color:#fff;margin:0 0 20px}.jh p{max-width:62ch;margin:0 0 12px}.jh .btn{display:inline-block;margin-top:16px}
 .dr{background:var(--gold-soft);color:#6d4a12;font-size:.85rem;padding:5px 12px;border-radius:6px}
@@ -261,7 +268,7 @@ dialog:has(.light){width:min(94vw,1000px)}
 /* publications */
 .pc{display:flex;gap:12px;align-items:center;padding-bottom:14px;border-bottom:1px solid var(--line);flex-wrap:wrap}.seg{display:flex;border:1px solid var(--line);border-radius:99px;padding:3px}.seg button{border:0;background:none;border-radius:99px;padding:8px 18px;font-weight:600;color:var(--text)}.seg i{font-style:normal;font-size:.85rem;font-weight:500;margin-left:4px}.seg [aria-pressed=true]{background:var(--blue);color:#fff}
 .tp,.kp{display:flex;gap:8px;flex-wrap:wrap}.pill{border:1px solid var(--line);background:#fff;border-radius:99px;padding:8px 18px;font-weight:500;color:var(--text)}.pill:hover{border-color:var(--blue)}.pill[aria-pressed=true]{background:#e6eefa;border-color:var(--blue);color:var(--blue)}
-.pc input{flex:1;min-width:200px;border:1px solid var(--line);border-radius:9px;padding:9px 14px}.kp{padding:14px 0;border-bottom:1px solid var(--line)}.kp .pill{padding:5px 14px;font-size:.9rem}
+.pc input{flex:1;min-width:200px;border:1px solid var(--line);border-radius:9px;padding:9px 14px}.kp{padding:14px 0;border-bottom:1px solid var(--line)}.kp .pill{padding:5px 14px;font-size:.9rem}.kp+.count{margin-top:16px}
 .pn{display:flex;justify-content:space-between;gap:16px;margin:18px 0 10px;font-size:.88rem;color:var(--mute)}.yrs{display:flex;flex-wrap:wrap;gap:6px}.yrs button{border:1px solid var(--line);background:#fff;border-radius:6px;padding:4px 10px;font-size:.88rem;color:var(--mute)}.yrs button:hover{border-color:var(--blue);color:var(--blue)}
 .year{scroll-margin-top:92px}.year span{font-size:.95rem;color:var(--mute);font-weight:500}.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 /* projects */
@@ -302,7 +309,8 @@ const THEMES={
  'digital-healthcare':{name:'Digital Healthcare AI',i:DH.i,intro:DH.intro,topics:DH.s.map((s,n)=>({k:['eeg','wearable','bci'][n],t:s.t,parts:[s]}))}};
 /* 대표 논문: 번호로 고릅니다 */
 const FEATURED=['I51','I49','59','I45','I44','I43'];
-const DEMOS=['3D/4D scene generation','Audio-visual understanding','Smartphone lung sound detection'];
+/* v: 영상 주소 (없으면 빈 자리) */
+const DEMOS=[{t:'3D/4D scene generation'},{t:'Audio-visual understanding'},{t:'Smartphone lung sound detection'}];
 
 /* Google Analytics 4: G-로 시작하는 측정 ID를 넣으면 https 주소에서만 켜집니다 */
 const GA_ID='';
@@ -324,7 +332,11 @@ const page=(h,p,body,b)=>main.innerHTML=top_(h,p,b)+`<section class="s"><div cla
 const arrows=(id,l)=>`<div class="ctrl" id="${id}"><button data-d="-1" aria-label="Previous ${l}">←</button><button data-d="1" aria-label="Next ${l}">→</button></div>`;
 const paused=el=>el.matches(':hover')||el.contains(document.activeElement);
 const venue=p=>[p.v,p.st,p.ar&&'acceptance rate '+p.ar].filter(Boolean).map(e).join(', ');
-const paper=p=>p.u?`<div class="links"><a href="${e(p.u)}" target="_blank" rel="noopener">Paper</a></div>`:'';
+/* 논문 링크 아이콘. data.js의 논문에 u는 논문 주소, gh는 GitHub 주소. gh가 없으면 흐리게 표시 */
+const ICON={paper:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8zM14 3v5h5M9 13h6M9 17h6M9 9h1"/></svg>',
+ github:'<svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0c4.42 0 8 3.58 8 8a8.013 8.013 0 0 1-5.45 7.59c-.4.08-.55-.17-.55-.38 0-.27.01-1.13.01-2.2 0-.75-.25-1.23-.54-1.48 1.78-.2 3.65-.88 3.65-3.95 0-.88-.31-1.59-.82-2.15.08-.2.36-1.02-.08-2.12 0 0-.67-.22-2.2.82-.64-.18-1.32-.27-2-.27-.68 0-1.36.09-2 .27-1.53-1.03-2.2-.82-2.2-.82-.44 1.1-.16 1.92-.08 2.12-.51.56-.82 1.28-.82 2.15 0 3.06 1.86 3.75 3.64 3.95-.23.2-.44.55-.51 1.07-.46.21-1.61.55-2.33-.66-.15-.24-.6-.83-1.23-.82-.67.01-.27.38.01.53.34.19.73.9.82 1.13.16.45.68 1.31 2.69.94 0 .67.01 1.3.01 1.49 0 .21-.15.45-.55.38A7.995 7.995 0 0 1 0 8c0-4.42 3.58-8 8-8Z"/></svg>'};
+const iconLink=(k,u,t)=>u?`<a href="${e(u)}" target="_blank" rel="noopener" title="${t}" aria-label="${t}">${ICON[k]}</a>`:`<span title="${t}: not available yet" role="img" aria-label="${t}: not available yet">${ICON[k]}</span>`;
+const paper=p=>p.u||p.gh?`<div class="links">${p.u?iconLink('paper',p.u,'Paper'):''}${p.k==='Patent'?'':iconLink('github',p.gh,'GitHub')}</div>`:'';
 function rail(r,c){const mv=d=>{const st=r.firstElementChild.offsetWidth+20,max=r.scrollWidth-r.clientWidth;let x=r.scrollLeft+d*st;if(d>0&&r.scrollLeft>=max-4)x=0;if(d<0&&r.scrollLeft<=4)x=max;r.scrollTo({left:x,behavior:'smooth'})};$$('button',c).forEach(b=>b.onclick=()=>mv(+b.dataset.d))}
 const chips=(name,opts,cur='All')=>`<div role="group" aria-label="${name}"><b>${name}</b>${opts.map(o=>`<button class="chip" data-f="${name}" data-v="${e(o)}" aria-pressed="${o==cur}">${name==='Keyword'&&o!=='All'?'#':''}${e(o)}</button>`).join('')}</div>`;
 const wire=(f,draw)=>$$('.chip').forEach(c=>c.onclick=()=>{f[c.dataset.f]=c.dataset.v;$$(`.chip[data-f="${c.dataset.f}"]`).forEach(x=>x.setAttribute('aria-pressed',x===c));draw()});
@@ -417,7 +429,7 @@ function home(){
  <section class="s tint"><div class="wrap"><div class="head"><h2>What we research</h2></div><div class="two">${T.map(([k,t])=>`<a class="theme" href="#/research/${k}"><div class="pic">${im(t.i)}</div><div><h3>${t.name}</h3><p>${t.topics.map(x=>e(x.t)).join(', ')}</p></div></a>`).join('')}</div></div></section>
  <section class="s" id="fs"><div class="wrap"><div class="head"><h2>Selected publications</h2><div class="hr"><a class="more" href="#/publications">All publications</a><div class="ctrl"><button data-d="-1" aria-label="Previous paper">←</button><span></span><button data-d="1" aria-label="Next paper">→</button></div></div></div>
  ${F.map((p,i)=>`<article class="fp ${i?'':'on'}"><div class="empty">논문 대표 그림 자리</div><div><span class="venue">${venue(p)}</span><h3>${e(p.t)}</h3><small>${e(p.a)}</small>${paper(p)}</div></article>`).join('')}</div></section>
- <section class="s tint"><div class="wrap"><div class="head"><h2>Demos</h2></div><div class="demo">${DEMOS.map(d=>`<div><div class="empty">데모 영상 자리</div><h3>${d}</h3></div>`).join('')}</div></div></section>
+ <section class="s tint"><div class="wrap"><div class="head"><h2>Demos</h2></div><div class="demo">${DEMOS.map(d=>`<div>${d.v?`<video class="dv" src="${d.v}" aria-label="${d.t}" ${matchMedia('(prefers-reduced-motion:reduce)').matches?'':'autoplay'} muted loop playsinline controls preload="metadata"></video>`:'<div class="empty">데모 영상 자리</div>'}<h3>${d.t}</h3></div>`).join('')}</div></div></section>
  <section class="s"><div class="wrap split">${[['Conferences',conf,'cr'],['Lab life',life,'lr']].map(([t,l,id])=>`<div><div class="head"><h2>${t}</h2>${arrows(id+'c','photos')}</div><div class="rail" id="${id}" tabindex="0" aria-label="${t} photos">${l.map(photo).join('')}</div><p class="gap"><a class="more" href="#/gallery/${t==='Conferences'?'conferences':'life'}">All ${t.toLowerCase()} photos</a></p></div>`).join('')}</div></section>
  <div class="join"><div class="wrap"><div><h2>Join us</h2><p>We are always seeking self-motivated students who are interested in our research, as graduate students or undergraduate research assistants.</p></div><a class="btn" href="#/contact">Contact the lab</a></div></div>`;
  const cyc=(S,box,n,ms)=>{let i=0;const go=d=>{S[i].classList.remove('on');i=(i+d+S.length)%S.length;S[i].classList.add('on');$('.ctrl span',box).textContent=`${i+1} / ${S.length}`};go(0);$$('.ctrl button[data-d]',box).forEach(b=>b.onclick=()=>go(+b.dataset.d));every(()=>paused(box)||go(1),ms)};
@@ -484,11 +496,13 @@ const semTags=s=>`<span class="stg"><b>#${e(s.c)}</b>${s.sc.map(t=>`<span>#${e(t
 function seminars(id){
  const s=D.sems.find(x=>x.id===id);
  if(s)return main.innerHTML=top_(e(s.t),e(s.o),'<a class="back" href="#/seminars">All seminars</a>')+`<section class="s"><div class="wrap detail"><div><div class="cov">${im(s.i,'First slide')}</div><h2>대표 그림</h2><div class="slot">발표자가 고른 그림이 들어갈 자리입니다.</div><h2>핵심 내용</h2><div class="slot">발표자가 직접 정리한 내용이 들어갈 자리입니다.</div></div><dl>${[['Presenter',s.p],['Date',day(s.d)],['Semester',`${s.m}, no. ${s.n}`],['Category',semTags(s),1],['Paper',s.pp||'발표자 입력 필요']].map(([a,b,html])=>`<div><dt>${a}</dt><dd>${html?b:e(b)}</dd></div>`).join('')}</dl></div></section>`;
- const f={Semester:'All',Category:'All'};
- page('Seminars','Papers our members have read and presented.',`<div class="filters rows">${chips('Semester',['All',...new Set(D.sems.map(x=>x.m))])}${chips('Category',['All',...new Set(D.sems.map(x=>x.c))])}</div><p class="count right" aria-live="polite"></p><div class="sem" id="sl"></div>`);
- const draw=()=>{const l=D.sems.filter(x=>(f.Semester==='All'||x.m===f.Semester)&&(f.Category==='All'||x.c===f.Category||x.sc.includes(f.Category)));$('.count').textContent=l.length+' in total';
+ const f={m:'All',c:'',q:''};
+ page('Seminars','Papers our members have read and presented.',`<div class="pc"><div class="tp" role="group" aria-label="Semester">${['All',...new Set(D.sems.map(x=>x.m))].map(m=>`<button class="pill" data-m="${m}">${m}</button>`).join('')}</div>
+ <input type="search" aria-label="Search title, presenter, paper" placeholder="Search title, presenter, paper"></div>
+ <div class="kp" role="group" aria-label="Category">${[...new Set(D.sems.map(x=>x.c))].map(c=>`<button class="pill" data-c="${e(c)}">#${e(c)}</button>`).join('')}</div><p class="count right" aria-live="polite"></p><div class="sem" id="sl"></div>`);
+ const draw=()=>{const l=D.sems.filter(x=>(f.m==='All'||x.m===f.m)&&(!f.c||x.c===f.c||x.sc.includes(f.c))&&(x.t+x.p+(x.pp||'')+x.o).toLowerCase().includes(f.q));for(const k of ['m','c'])$$(`[data-${k}]`,main).forEach(b=>b.setAttribute('aria-pressed',b.dataset[k]===f[k]));$('.count').textContent=l.length+' in total';
   $('#sl').innerHTML=l.length?l.map(x=>`<a class="sc" href="#/seminars/${x.id}"><div class="cov">${im(x.i)}<span class="bd">${x.c}</span></div><div class="b"><time>${day(x.d)}</time><h3>${e(x.t)}</h3><p class="pa">${x.pp?e(x.pp):'논문 정보 입력 전'}</p><p class="one">${e(x.o)}</p>${semTags(x)}<div class="m"><span>${e(x.p)}</span><i aria-hidden="true">→</i></div></div></a>`).join(''):'<p class="none">조건에 맞는 세미나가 없습니다.</p>'};
- wire(f,draw);draw();
+ $$('[data-m],[data-c]',main).forEach(b=>b.onclick=()=>{const k=Object.keys(b.dataset)[0],v=b.dataset[k];f[k]=k==='c'&&f.c===v?'':v;draw()});$('.pc input').oninput=v=>{f.q=v.target.value.toLowerCase();draw()};draw();
 }
 
 function gallery(k){
@@ -508,6 +522,8 @@ function news(id){
 const resources=()=>page('Resources','GPU devices in the lab',`<div class="dev">${D.devices.map(d=>`<div><div class="ph fit">${im(d.i,d.n)}</div><h3>${e(d.n)}</h3><p>${d.u} × ${d.v} GB</p></div>`).join('')}</div><p class="tot">Total: <b>${D.devices.reduce((a,d)=>a+d.u,0)} units, ${D.devices.reduce((a,d)=>a+d.u*d.v,0)} GB VRAM</b></p>`);
 
 /* Contact: 지원 자격과 절차(JOIN)는 교수님 확인 전 초안입니다. 확정되면 JOIN_DRAFT를 false로 바꾸세요 */
+const toast=m=>{let t=$('#toast');if(!t){t=document.createElement('div');t.id='toast';t.setAttribute('role','status');document.body.append(t)}clearTimeout(toast.h);t.textContent=m;requestAnimationFrame(()=>t.classList.add('on'));toast.h=setTimeout(()=>t.classList.remove('on'),3000)};
+const copyText=async x=>{try{await navigator.clipboard.writeText(x);return true}catch{const a=document.createElement('textarea'),b=document.activeElement;a.value=x;a.style.cssText='position:fixed;opacity:0';document.body.append(a);a.select();let ok=false;try{ok=document.execCommand('copy')}catch{}a.remove();b?.focus();return ok}};
 const JOIN_DRAFT=false,PI_MAIL='sekim@seoultech.ac.kr';
 const JOIN=[
  {k:'Undergraduate',t:'Research interns',s:'For students who want to try research before graduate school',b:[
@@ -521,10 +537,11 @@ const JOIN=[
   ['How to apply',1,['Email Prof. Kim with your CV, publication list and a short research plan.','We will arrange an interview and discuss open positions and funding.']],
   ['Helpful to have',0,['Publications in multimodal AI, healthcare AI or generative models']]]}];
 const contact=()=>{const c=D.contact,mail=`<a href="mailto:${PI_MAIL}">${PI_MAIL}</a>`,gpu=D.devices.reduce((a,d)=>a+d.u,0);
- main.innerHTML=`<section class="jh"><div class="wrap"><h1>Join the MuLI Lab</h1><p>We study multimodal AI that brings together vision, audio and language, and apply it to physical AI and healthcare.</p><p>We are always looking for self-motivated students who are interested in our research. Please send an email with a short introduction, your research interests and your CV or transcript.</p><a class="btn" href="mailto:${PI_MAIL}">Email Prof. Kim</a></div></section>
+ main.innerHTML=`<section class="jh"><div class="wrap"><h1>Join the MuLI Lab</h1><p>We study multimodal AI that brings together vision, audio and language, and apply it to physical AI and healthcare.</p><p>We are always looking for self-motivated students who are interested in our research. Please send an email with a short introduction, your research interests and your CV or transcript.</p><button class="btn" id="cpm" type="button">Email Prof. Kim</button></div></section>
  <section class="s"><div class="wrap"><div class="head"><h2>Open positions</h2>${JOIN_DRAFT?'<span class="dr">초안: 지원 자격과 절차는 교수님 확인 필요</span>':''}</div><div class="jg">${JOIN.map(j=>`<article class="jc"><p class="k">${j.k}</p><h3>${j.t}</h3><p class="sb">${j.s}</p>${j.n?`<p class="nt">${j.n}</p>`:''}${j.b.map(([t,o,l])=>`<h4>${t}</h4><${o?'ol':'ul'}>${l.map(x=>`<li>${x}</li>`).join('')}</${o?'ol':'ul'}>`).join('')}</article>`).join('')}</div></div></section>
  <section class="s tint"><div class="wrap jb"><div><h2>Working in the lab</h2><ul class="wl"><li><b>Funding</b>The lab is supported by the National Research Foundation of Korea, SeoulTech and ETRI, and various scholarships are available.</li><li><b>Seminars</b>Members present recent papers to each other every semester. <a href="#/seminars">See past seminars</a></li><li><b>Conferences</b>Students present their own work at conferences in Korea and abroad. <a href="#/gallery/conferences">See photos</a></li><li><b>Computing</b>${gpu} GPU devices are shared by the lab. <a href="#/resources">See resources</a></li></ul></div>
- <div><h2>Contact</h2><dl class="jd">${[['Professor','<a href="#/members/'+D.members.find(x=>x.g==='professor').id+'">Seong-Eun Kim</a>'],['Email',mail],['Lab email',`<a href="mailto:${c.email}">${e(c.email)}</a>`],['Phone',e(c.phone.replace('+82-02','+82-2'))],['Address',e(c.address_en)],['주소',e(c.address_ko)]].map(([a,b])=>`<div><dt>${a}</dt><dd>${b}</dd></div>`).join('')}</dl></div></div></section>`};
+ <div><h2>Contact</h2><dl class="jd">${[['Professor','<a href="#/members/'+D.members.find(x=>x.g==='professor').id+'">Seong-Eun Kim</a>'],['Email',mail],['Lab email',`<a href="mailto:${c.email}">${e(c.email)}</a>`],['Phone',e(c.phone.replace('+82-02','+82-2'))],['Address',e(c.address_en)],['주소',e(c.address_ko)]].map(([a,b])=>`<div><dt>${a}</dt><dd>${b}</dd></div>`).join('')}</dl></div></div></section>`;
+ $('#cpm').onclick=async()=>{track('contact_email');toast(await copyText(PI_MAIL)?`Email address copied: ${PI_MAIL}`:`Could not copy. Please copy it yourself: ${PI_MAIL}`)}};
 
 const PAGES={patents,members,research,publications,projects,seminars,news,gallery,resources,contact};
 const nav=$('#nav'),mb=$('.menu');nav.innerHTML=MENU.map(m=>`<a href="#/${m[0]}">${m[1]}</a>`).join('');
