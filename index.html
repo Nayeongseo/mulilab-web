@@ -111,6 +111,7 @@ section.tint{background:var(--pale)}
 .person{border:0;background:none;padding:0;text-align:left}
 .person .ph{aspect-ratio:4/5}
 .person b{display:block;margin-top:11px;color:var(--ink);font-weight:600}
+.person .tag{font-size:.72rem;padding:1px 6px;white-space:nowrap;vertical-align:1px}
 .person small{color:var(--mute)}
 .person:hover b{text-decoration:underline;text-underline-offset:3px}
 dialog{border:0;border-radius:14px;padding:0;width:min(92vw,680px);color:var(--text)}
@@ -206,12 +207,14 @@ dialog:has(.light){width:min(94vw,1000px)}
 .al{display:grid;grid-template-columns:200px 230px 1fr;gap:20px;padding:14px 0;border-bottom:1px solid var(--line)}.al b{color:var(--ink);font-weight:600}.al small{color:var(--mute)}
 .pp{display:grid;grid-template-columns:260px 1fr;gap:48px;align-items:start}.pp .ph{aspect-ratio:4/5}.pp p{margin-bottom:10px;max-width:70ch}.pp h2{font-size:1.2rem;margin:30px 0 8px}.pp ul{margin:0;padding-left:20px}.pp li{margin:5px 0}.pp small{color:var(--mute)}
 .topic{padding:52px 0;border-bottom:1px solid var(--line);scroll-margin-top:78px}.topic:last-child{border:0}.topic .lead{margin-top:12px;max-width:72ch}
-.topic .sub{padding:26px 0 0;border:0}.topic .sub.one{grid-template-columns:minmax(0,72ch)}.topic .sub p{max-width:64ch}
+.topic .sub{padding:26px 0 0;border:0}.topic .sub.one{grid-template-columns:minmax(0,72ch)}.topic .sub p{max-width:64ch}.topic.pair{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:44px;align-items:center}.topic.pair .ph{aspect-ratio:1}#t-robotics .ph{aspect-ratio:3/2}@media(max-width:900px){.topic.pair{grid-template-columns:minmax(0,1fr);gap:26px}}
 .filters select{border:1px solid #a8b0c2;border-radius:7px;padding:8px 12px;background:#fff}
 .count{color:var(--mute);margin-bottom:14px}
 .cov{aspect-ratio:16/9;background:#fff;border-bottom:1px solid var(--line);overflow:hidden}.cov img{width:100%;height:100%;object-fit:contain}
 .detail .cov{border:1px solid var(--line);border-radius:var(--r)}
 .sc .tag{align-self:flex-start}
+.art{max-width:760px;margin-top:38px}.art h2{font-size:1.35rem;line-height:1.45;word-break:keep-all}.art time{display:block;margin:8px 0 20px;color:var(--mute);font-size:.92rem}.art img{max-width:100%;max-height:440px;border:1px solid var(--line);border-radius:var(--r);margin-bottom:20px}.art p{line-height:1.8;margin-bottom:18px;word-break:keep-all}
+.stg{display:flex;flex-wrap:wrap;gap:0 10px;font-size:.88rem;color:var(--mute);font-weight:400}.stg b{color:var(--blue);font-weight:700}
 .group .nb{margin-bottom:0}.news .ni{border-radius:var(--r);margin-top:12px;max-width:420px}
 .dev{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:24px}.dev .ph{border:1px solid var(--line);padding:14px}.dev h3{margin-top:12px}.tot{margin-top:30px;padding-top:18px;border-top:2px solid var(--ink)}
 .three{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}.three>div{border:1px solid var(--line);border-radius:var(--r);padding:22px}.three p{margin-top:8px}
@@ -222,7 +225,7 @@ dialog:has(.light){width:min(94vw,1000px)}
 .hero.drag{cursor:grabbing}.hero canvas{position:absolute;inset:0;width:100%;height:100%;opacity:0;transition:opacity .8s}.hero canvas.ready{opacity:1}
 .hero::after{content:"";position:absolute;inset:0;background:rgba(12,19,44,.14);pointer-events:none}
 .spot{position:absolute;left:0;top:0;z-index:1;visibility:hidden;will-change:transform;width:clamp(210px,25vw,440px);background:#fff;color:var(--ink);text-decoration:none;border-radius:var(--r);overflow:hidden;box-shadow:0 14px 40px rgba(8,13,32,.38)}
-.spot>span:first-child{display:grid;place-items:center;aspect-ratio:3/2;background:var(--pale);overflow:hidden}.spot img{width:100%;height:100%;object-fit:contain;background:#fff;padding:8px}.spot b{display:flex;align-items:center;min-height:calc(2.7em + 34px);padding:16px 18px 18px;font-size:1.15rem;font-weight:600;line-height:1.35;border-top:1px solid var(--line)}.spot:hover b{color:var(--blue);text-decoration:underline;text-underline-offset:4px}
+.spot>span:first-child{display:grid;grid-template:minmax(0,1fr)/minmax(0,1fr);place-items:center;aspect-ratio:3/2;background:var(--pale);overflow:hidden}.spot img{width:100%;height:100%;object-fit:contain;background:#fff;padding:8px}.spot b{display:flex;align-items:center;min-height:calc(2.7em + 34px);padding:16px 18px 18px;font-size:1.15rem;font-weight:600;line-height:1.35;border-top:1px solid var(--line)}.spot:hover b{color:var(--blue);text-decoration:underline;text-underline-offset:4px}
 .turn{position:absolute;right:24px;top:22px;z-index:2;display:flex;gap:10px}.turn button{width:44px;height:44px;border:0;border-radius:50%;background:rgba(20,24,38,.88);color:#fff;font-size:1.5rem;line-height:1;padding-bottom:4px}.turn button:hover{background:#fff;color:var(--ink)}
 .hint{position:absolute;left:50%;bottom:20px;z-index:1;transform:translateX(-50%);color:#fff;font-weight:500;background:rgba(12,19,44,.6);border-radius:99px;padding:6px 18px;font-size:.9rem;pointer-events:none;transition:opacity .4s}.used .hint{opacity:0}
 .tmp{position:absolute;right:16px;bottom:12px;z-index:1;background:rgba(12,19,44,.78);color:#fff;font-size:.78rem;padding:4px 10px;border-radius:5px}
@@ -251,7 +254,7 @@ dialog:has(.light){width:min(94vw,1000px)}
 @media(max-width:1020px){.qn{display:none}}
 /* news */
 .head.ruled{align-items:center;border-bottom:2px solid var(--ink);padding-bottom:14px}.head.thin{border-bottom:1px solid var(--line)}.head .n{font-size:1rem;color:var(--mute);font-weight:500}
-#nr{gap:14px}#nr .nc{width:calc((100% - 42px)/4)}.nc .ni4{aspect-ratio:4/3;background:var(--pale);display:grid;place-items:center;padding:0;overflow:hidden}.ni4 img{width:100%;height:100%;object-fit:contain;background:#fff}
+#nr{gap:14px}#nr .nc{width:calc((100% - 42px)/4)}.nc .ni4{aspect-ratio:4/3;grid-template:minmax(0,1fr)/minmax(0,1fr);background:var(--pale);display:grid;place-items:center;padding:0;overflow:hidden}.ni4 img{width:100%;height:100%;object-fit:contain;background:#fff}.nc .ni4.logo{background:#fff}.ni4.logo img{width:62%;height:62%}.nc .ni4.face{grid-template:minmax(0,1fr)/none;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr)}
 .noimg{color:#75809a;font-size:.85rem}.nc>div:last-child{gap:7px;padding:14px 16px 18px}.nc time{margin:0}.nc p{font-weight:500;color:var(--ink);-webkit-line-clamp:4}
 .ht{font-size:.8rem;font-weight:500;color:var(--blue);background:#e6eefa;padding:1px 9px;border-radius:99px}
 .dots{display:flex;justify-content:center;gap:2px;margin-top:16px}.dots button{border:0;background:none;padding:8px 4px;line-height:0}.dots button::before{content:"";display:block;width:8px;height:8px;border-radius:9px;background:#c6cede;transition:width .2s}.dots .on::before{width:22px;background:var(--blue)}
@@ -289,13 +292,13 @@ dialog:has(.light){width:min(94vw,1000px)}
 const D=window.DATA;
 const MENU=[['members','Members'],['research','Research'],['publications','Publications'],['projects','Projects'],['seminars','Seminars'],['gallery','Gallery'],['resources','Resources'],['contact','Contact']];
 /* 두 주제 아래 세부 연구 (묶음은 확인 필요) */
-const R=D.research,PA=R['physical-ai'],BI=R['brain-inspired-ai'],GE=R['3d-4d-generative-model'],DH=R['digital-healthcare-ai'];
+const R=D.research,PA=R['physical-ai'],BI=R['brain-inspired-ai'],GE=R['3d-4d-generative-model'],DH=R['digital-healthcare-ai'],RO='r_research-continual-robotics';
 const THEMES={
  'physical-ai':{name:'Physical AI',i:PA.i,intro:PA.intro,topics:[
   {k:'multimodal',t:PA.s[0].t,parts:[PA.s[0]]},
-  {k:'generative',t:'3D/4D Generative Models',intro:GE.intro,parts:GE.s},
+  {k:'generative',t:'3D/4D Generative Models',intro:GE.intro,side:GE.i,parts:GE.s},
   {k:'brain-inspired',t:'Brain-inspired AI',intro:BI.intro,i:BI.i,parts:BI.s},
-  {k:'robotics',t:'Continual Learning & Robotics',parts:PA.s.slice(1)}]},
+  {k:'robotics',t:'Continual Learning & Robotics',side:RO,parts:PA.s.slice(1)}]},
  'digital-healthcare':{name:'Digital Healthcare AI',i:DH.i,intro:DH.intro,topics:DH.s.map((s,n)=>({k:['eeg','wearable','bci'][n],t:s.t,parts:[s]}))}};
 /* 대표 논문: 번호로 고릅니다 */
 const FEATURED=['I51','I49','59','I45','I44','I43'];
@@ -327,7 +330,13 @@ const chips=(name,opts,cur='All')=>`<div role="group" aria-label="${name}"><b>${
 const wire=(f,draw)=>$$('.chip').forEach(c=>c.onclick=()=>{f[c.dataset.f]=c.dataset.v;$$(`.chip[data-f="${c.dataset.f}"]`).forEach(x=>x.setAttribute('aria-pressed',x===c));draw()});
 
 const slot='<span class="noimg">이미지 자리</span>';
-const newsCard=n=>`<a class="nc" href="#/news/${n.id}"><div class="ni4">${n.i?im(n.i):slot}</div><div><span class="ht">#${n.c}</span><time>${mon(n.d)}</time><p>${e(n.x)}</p></div></a>`;
+/* Project 뉴스 이미지: Projects 페이지에서 제목이 같은 과제, 없으면 지원기관(NRF, ETRI 등)이 같은 과제의 이미지를 씁니다. 뉴스에 i를 직접 넣으면 그 이미지가 우선입니다 */
+const plain=s=>String(s||'').toLowerCase().replace(/[^\p{L}\p{N}]/gu,'');
+const grantImg=n=>{if(n.c!=='Project')return '';const x=plain(n.x),P=D.projects.filter(p=>p.i);
+ return (P.find(p=>[p.t,p.t2].some(t=>t&&x.includes(plain(t))))||P.find(p=>{const a=p.f.split('/')[0].trim();return a&&new RegExp(`(?<![A-Za-z])${a}(?![A-Za-z])`).test(n.x)}))?.i||''};
+const newsPic=n=>{if(n.i)return `<div class="ni4">${im(n.i)}</div>`;const g=grantImg(n);if(g)return `<div class="ni4 logo">${im(g)}</div>`;
+ const f=(n.m||[]).map(k=>D.members.find(x=>x.id===k)).filter(x=>x?.i);return f.length?`<div class="ni4 face">${f.map(x=>im(x.i,x.n)).join('')}</div>`:`<div class="ni4">${slot}</div>`};
+const newsCard=n=>`<a class="nc" href="#/news/${n.id}">${newsPic(n)}<div><span class="ht">#${n.c}</span><time>${mon(n.d)}</time><p>${e(n.x)}</p></div></a>`;
 const photo=g=>`<button class="shot" data-g="${g.id}"><div class="ph">${im('g_'+g.id,g.c)}${g.v?'<i>Video</i>':''}</div><b>${e(g.c)}</b><small>${day(g.d)}</small></button>`;
 const openPhotos=()=>$$('[data-g]').forEach(b=>b.onclick=()=>{const g=D.gallery.find(x=>x.id===b.dataset.g),L=$('#dlg');
  L.innerHTML=`<div class="light">${g.v?`<video controls src="img/g_${g.id}.mp4"></video>`:im('g_'+g.id,g.c)}<div><span><b>${e(g.c)}</b> ${day(g.d)}</span><button>Close</button></div></div>`;$('button',L).onclick=()=>L.close();L.onclick=ev=>ev.target===L&&L.close();L.onclose=()=>L.innerHTML='';L.showModal()});
@@ -340,7 +349,7 @@ const SPOTS=[
  {t:'Digital Healthcare AI',i:DH.i,h:'digital-healthcare'},
  {t:'3D/4D Generative Models',i:GE.i,h:'physical-ai/generative'},
  {t:'Brain-inspired AI',i:BI.i,h:'physical-ai/brain-inspired'},
- {t:'Continual Learning & Robotics',i:'',h:'physical-ai/robotics'}];
+ {t:'Continual Learning & Robotics',i:RO,h:'physical-ai/robotics'}];
 function panorama(box){
  const cv=$('canvas',box),el=$$('.spot',box),n=el.length,R=Math.PI/180,gap=360/n,still=matchMedia('(prefers-reduced-motion:reduce)').matches;
  const at=el.map((_,i)=>(i-.5)*gap*R),wide=()=>box.clientWidth>800;
@@ -423,7 +432,7 @@ function members(id){
  const m=D.members.find(x=>x.id===id);
  if(m&&!m.al)return person(m);
  const by=g=>D.members.filter(x=>x.g===g),P=by('professor')[0];
- const card=x=>`<a class="person" href="#/members/${x.id}"><div class="ph">${im(x.i)}</div><b>${e(x.n)}</b><small>${e(x.r)}</small></a>`;
+ const card=x=>`<a class="person" href="#/members/${x.id}"><div class="ph">${im(x.i)}</div><b>${e(x.n)}${x.tag?` <span class="tag">${e(x.tag)}</span>`:''}</b><small>${e(x.r)}</small></a>`;
  const grad=by('graduate'),phd=grad.filter(x=>/Ph/.test(x.r)),ms=grad.filter(x=>!/Ph/.test(x.r)),al=by('alumni');
  page('Members','',`<a class="prof plink" href="#/members/${P.id}"><div class="ph">${im(P.i,P.n)}</div><div><h2>${e(P.n)}</h2><small>${e(P.r)}</small>${e(P.b).split('\n\n').map(t=>`<p>${t}</p>`).join('')}<p class="more">Education, experience and awards</p></div></a>
  ${[['Ph.D. students',phd],['M.S. students',ms],['Undergraduate research interns',by('undergraduate_intern')]].map(([t,l])=>`<div class="group"><h2>${t}</h2><div class="people">${l.map(card).join('')}</div></div>`).join('')}
@@ -444,7 +453,7 @@ function person(m){
 function research(k,sub){
  const T=THEMES[k];
  if(!T)return page('Research','',`<div class="two">${Object.entries(THEMES).map(([k,t])=>`<a class="theme" href="#/research/${k}"><div class="pic">${im(t.i)}</div><div><h3>${t.name}</h3><p>${e(t.intro)}</p></div></a>`).join('')}</div>`);
- main.innerHTML=top_(T.name,e(T.intro),'<a class="back" href="#/research">All research</a>')+`<div class="wrap">${T.topics.map(x=>`<div class="topic" id="t-${x.k}"><h2>${e(x.t)}</h2>${x.intro?`<p class="lead">${e(x.intro)}</p>`:''}${x.parts.map(p=>`<div class="sub ${p.i?'':'one'}"><div>${p.t!==x.t?`<h3>${e(p.t)}</h3>`:''}<p>${e(p.x)}</p></div>${p.i?`<div class="ph fit">${im(p.i)}</div>`:''}</div>`).join('')}</div>`).join('')}</div>`;
+ main.innerHTML=top_(T.name,e(T.intro),'<a class="back" href="#/research">All research</a>')+`<div class="wrap">${T.topics.map(x=>`<div class="topic${x.side?' pair':''}" id="t-${x.k}">${x.side?'<div>':''}<h2>${e(x.t)}</h2>${x.intro?`<p class="lead">${e(x.intro)}</p>`:''}${x.parts.map(p=>`<div class="sub ${p.i?'':'one'}"><div>${p.t!==x.t?`<h3>${e(p.t)}</h3>`:''}<p>${e(p.x)}</p></div>${p.i?`<div class="ph fit">${im(p.i)}</div>`:''}</div>`).join('')}${x.side?`</div><div class="ph fit">${im(x.side,x.t)}</div>`:''}</div>`).join('')}</div>`;
  if(sub)requestAnimationFrame(()=>$('#t-'+sub)?.scrollIntoView());
 }
 
@@ -456,7 +465,7 @@ function publications(){
  page('Publications','',`<div class="pc"><div class="seg" role="group" aria-label="Scope">${['International','Domestic'].map(s=>`<button data-s="${s}">${s} <i>${L.filter(p=>p.s===s).length}</i></button>`).join('')}</div>
  <div class="tp" role="group" aria-label="Type">${['All','Conference','Journal'].map(k=>`<button class="pill" data-k="${k}">${k}</button>`).join('')}</div>
  <input type="search" aria-label="Search title, author, venue" placeholder="Search title, author, venue"></div>
- <div class="kp" role="group" aria-label="Keyword">${kw.map(k=>`<button class="pill" data-w="${k}">#${k}</button>`).join('')}</div>
+ <div class="kp" role="group" aria-label="Keyword">${kw.map(k=>`<button class="pill" data-w="${k}">${k}</button>`).join('')}</div>
  <div class="pn"><span>† equal contribution, * corresponding author</span><a class="more" href="#/patents">Patents (${D.pubs.length-L.length})</a></div><div class="yrs" role="group" aria-label="Jump to year"></div><p class="sr" aria-live="polite"></p><div id="list"></div>`);
  const draw=()=>{const g=byYear(L.filter(p=>p.s===f.s&&(f.k==='All'||p.k===f.k)&&(!f.w||p.g.includes(f.w))&&(p.t+p.a+p.v).toLowerCase().includes(f.q)));
   for(const k of ['s','k','w'])$$(`[data-${k}]`,main).forEach(b=>b.setAttribute('aria-pressed',b.dataset[k]===f[k]));
@@ -471,13 +480,14 @@ const patents=()=>page('Patents','',yearList(byYear(D.pubs.filter(p=>p.k==='Pate
 const ym=d=>d?d.slice(0,7).replace('-','.'):'';
 const projects=()=>page('Projects','',[['Ongoing',D.projects.filter(p=>p.on)],['Completed',D.projects.filter(p=>!p.on)]].map(([g,l])=>`<div class="group"><div class="head ruled thin"><h2>${g} <span class="n">${l.length}</span></h2></div><div class="pg">${l.map(p=>`<article class="pj"><div class="pi">${p.i?im(p.i):slot}</div><p class="fu">${e(p.f)}</p><h3>${e(p.t)}</h3>${p.t2?`<p class="ko">${e(p.t2)}</p>`:''}${p.x?`<details><summary>Details</summary><p>${e(p.x)}</p></details>`:''}<p class="pr ${p.on?'live':''}">${ym(p.s)} – ${ym(p.e)}${p.r?`<span>${e(p.r)}</span>`:''}</p></article>`).join('')}</div></div>`).join(''));
 
+const semTags=s=>`<span class="stg"><b>#${e(s.c)}</b>${s.sc.map(t=>`<span>#${e(t)}</span>`).join('')}</span>`;
 function seminars(id){
  const s=D.sems.find(x=>x.id===id);
- if(s)return main.innerHTML=top_(e(s.t),e(s.o),'<a class="back" href="#/seminars">All seminars</a>')+`<section class="s"><div class="wrap detail"><div><div class="cov">${im(s.i,'First slide')}</div><h2>대표 그림</h2><div class="slot">발표자가 고른 그림이 들어갈 자리입니다.</div><h2>핵심 내용</h2><div class="slot">발표자가 직접 정리한 내용이 들어갈 자리입니다.</div></div><dl>${[['Presenter',s.p],['Date',day(s.d)],['Semester',`${s.m}, no. ${s.n}`],['Category',s.c],['Paper',s.pp||'발표자 입력 필요']].map(([a,b])=>`<div><dt>${a}</dt><dd>${e(b)}</dd></div>`).join('')}</dl></div></section>`;
+ if(s)return main.innerHTML=top_(e(s.t),e(s.o),'<a class="back" href="#/seminars">All seminars</a>')+`<section class="s"><div class="wrap detail"><div><div class="cov">${im(s.i,'First slide')}</div><h2>대표 그림</h2><div class="slot">발표자가 고른 그림이 들어갈 자리입니다.</div><h2>핵심 내용</h2><div class="slot">발표자가 직접 정리한 내용이 들어갈 자리입니다.</div></div><dl>${[['Presenter',s.p],['Date',day(s.d)],['Semester',`${s.m}, no. ${s.n}`],['Category',semTags(s),1],['Paper',s.pp||'발표자 입력 필요']].map(([a,b,html])=>`<div><dt>${a}</dt><dd>${html?b:e(b)}</dd></div>`).join('')}</dl></div></section>`;
  const f={Semester:'All',Category:'All'};
  page('Seminars','Papers our members have read and presented.',`<div class="filters rows">${chips('Semester',['All',...new Set(D.sems.map(x=>x.m))])}${chips('Category',['All',...new Set(D.sems.map(x=>x.c))])}</div><p class="count right" aria-live="polite"></p><div class="sem" id="sl"></div>`);
- const draw=()=>{const l=D.sems.filter(x=>(f.Semester==='All'||x.m===f.Semester)&&(f.Category==='All'||x.c===f.Category));$('.count').textContent=l.length+' in total';
-  $('#sl').innerHTML=l.length?l.map(x=>`<a class="sc" href="#/seminars/${x.id}"><div class="cov">${im(x.i)}<span class="bd">${x.c}</span></div><div class="b"><time>${day(x.d)}</time><h3>${e(x.t)}</h3><p class="pa">${x.pp?e(x.pp):'논문 정보 입력 전'}</p><p class="one">${e(x.o)}</p><div class="m"><span>${e(x.p)}</span><i aria-hidden="true">→</i></div></div></a>`).join(''):'<p class="none">조건에 맞는 세미나가 없습니다.</p>'};
+ const draw=()=>{const l=D.sems.filter(x=>(f.Semester==='All'||x.m===f.Semester)&&(f.Category==='All'||x.c===f.Category||x.sc.includes(f.Category)));$('.count').textContent=l.length+' in total';
+  $('#sl').innerHTML=l.length?l.map(x=>`<a class="sc" href="#/seminars/${x.id}"><div class="cov">${im(x.i)}<span class="bd">${x.c}</span></div><div class="b"><time>${day(x.d)}</time><h3>${e(x.t)}</h3><p class="pa">${x.pp?e(x.pp):'논문 정보 입력 전'}</p><p class="one">${e(x.o)}</p>${semTags(x)}<div class="m"><span>${e(x.p)}</span><i aria-hidden="true">→</i></div></div></a>`).join(''):'<p class="none">조건에 맞는 세미나가 없습니다.</p>'};
  wire(f,draw);draw();
 }
 
@@ -489,9 +499,9 @@ function gallery(k){
 }
 
 function news(id){
- const li=n=>`<li><time>${day(n.d)}</time><span class="tag">${n.c}</span><span>${e(n.x)}${n.i?`<img class="ni" loading="lazy" src="${src(n.i)}" alt="">`:''}${n.l.filter(Boolean).map((u,i,a)=>` <a class="more" href="${e(u)}" target="_blank" rel="noopener">Link${a.length>1?' '+(i+1):''}</a>`).join('')}</span></li>`;
+ const li=n=>`<li><time>${day(n.d)}</time><span class="tag">${n.c}</span><span>${e(n.x)}${n.i&&!(id&&n.ar)?`<img class="ni" loading="lazy" src="${src(n.i)}" alt="">`:''}${n.l.filter(Boolean).map((u,i,a)=>` <a class="more" href="${e(u)}" target="_blank" rel="noopener">Link${a.length>1?' '+(i+1):''}</a>`).join('')}</span></li>`;
  const n=D.news.find(x=>x.id===id);
- if(n)return page(day(n.d),n.c,`<ul class="news one">${li(n)}</ul>`,'<a class="back" href="#/news">All news</a>');
+ if(n)return page(day(n.d),n.c,`<ul class="news one">${li(n)}</ul>${n.ar?`<article class="art" lang="ko"><h2>${e(n.ar.t)}</h2><time>${day(n.ar.d)}</time>${n.i?im(n.i):''}<p>${e(n.ar.x)}</p><a class="more" href="${e(n.ar.u)}" target="_blank" rel="noopener">학과 뉴스 원문 보기</a></article>`:''}`,'<a class="back" href="#/news">All news</a>');
  page('News','',`<ul class="news">${D.news.map(li).join('')}</ul>`);
 }
 
